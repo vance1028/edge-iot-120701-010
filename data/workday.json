@@ -184,7 +184,8 @@
       "at": 14,
       "number": 81,
       "needsLowQuantum": 4,
-      "through": 70
+      "through": 70,
+      "coarseAllowanceSeconds": 13
     },
     {
       "id": "peak",
@@ -194,7 +195,8 @@
         81,
         146
       ],
-      "until": 63
+      "until": 63,
+      "acceptsLowerBound": true
     },
     {
       "id": "select-range",

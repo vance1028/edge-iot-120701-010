@@ -1,0 +1,214 @@
+{
+  "events": [
+    {
+      "reference": 6,
+      "received": 7,
+      "device": "old",
+      "boot": 1,
+      "sequence": 1,
+      "clock": 65530,
+      "values": [
+        1,
+        28,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "reference": 12,
+      "received": 13,
+      "device": "reference",
+      "boot": 1,
+      "sequence": 1,
+      "clock": 21,
+      "values": [
+        1,
+        25,
+        32,
+        11,
+        1
+      ]
+    },
+    {
+      "reference": 18,
+      "received": 19,
+      "device": "ledger",
+      "boot": 1,
+      "sequence": 1,
+      "clock": 34,
+      "values": [
+        81,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "reference": 26,
+      "received": 27,
+      "device": "valve",
+      "boot": 1,
+      "sequence": 1,
+      "clock": 28,
+      "values": [
+        2,
+        1,
+        1,
+        14
+      ]
+    },
+    {
+      "reference": 34,
+      "received": 36,
+      "device": "old",
+      "boot": 1,
+      "sequence": 2,
+      "clock": 22,
+      "values": [
+        1,
+        92,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "reference": 39,
+      "received": 41,
+      "device": "valve",
+      "boot": 1,
+      "sequence": 2,
+      "clock": 41,
+      "values": [
+        2,
+        2,
+        1,
+        14
+      ]
+    },
+    {
+      "reference": 43,
+      "received": 43,
+      "device": "old",
+      "boot": 1,
+      "sequence": 3,
+      "clock": 31,
+      "values": [
+        1,
+        94,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "reference": 49,
+      "received": 50,
+      "device": "new",
+      "boot": 1,
+      "sequence": 1,
+      "clock": 44,
+      "values": [
+        2,
+        109,
+        133,
+        71,
+        1,
+        2
+      ]
+    },
+    {
+      "reference": 57,
+      "received": 59,
+      "device": "reference",
+      "boot": 1,
+      "sequence": 2,
+      "clock": 66,
+      "values": [
+        3,
+        64,
+        85,
+        12,
+        2
+      ]
+    },
+    {
+      "reference": 66,
+      "received": 67,
+      "device": "old",
+      "boot": 1,
+      "sequence": 4,
+      "clock": 54,
+      "values": [
+        2,
+        97,
+        0,
+        2,
+        2
+      ]
+    },
+    {
+      "reference": 72,
+      "received": 74,
+      "device": "ledger",
+      "boot": 1,
+      "sequence": 2,
+      "clock": 88,
+      "values": [
+        82,
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "reference": 18,
+      "received": 80,
+      "device": "ledger",
+      "boot": 1,
+      "sequence": 1,
+      "clock": 34,
+      "values": [
+        81,
+        1,
+        1,
+        1
+      ],
+      "relay": "backhaul"
+    }
+  ],
+  "orders": [
+    {
+      "id": "trend",
+      "at": 14,
+      "number": 81,
+      "needsLowQuantum": 4,
+      "through": 70
+    },
+    {
+      "id": "peak",
+      "at": 33,
+      "number": 82,
+      "expectedRange": [
+        81,
+        146
+      ],
+      "until": 63
+    },
+    {
+      "id": "select-range",
+      "at": 35,
+      "modes": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "next-shift",
+      "at": 68,
+      "number": 83,
+      "minimumCoverage": 54
+    }
+  ]
+}

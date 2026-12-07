@@ -1,0 +1,142 @@
+{
+  "site": {
+    "paths": {
+      "old": {
+        "delaySeconds": [
+          3,
+          7
+        ]
+      },
+      "new": {
+        "delaySeconds": [
+          8,
+          12
+        ]
+      },
+      "side": {
+        "delaySeconds": [
+          17,
+          24
+        ],
+        "through": 71
+      }
+    },
+    "sensorModes": {
+      "low": {
+        "max": 94,
+        "quantum": 2
+      },
+      "high": {
+        "max": 290,
+        "quantum": 15
+      }
+    },
+    "crossSensitivity": [
+      [
+        1,
+        2,
+        4
+      ],
+      [
+        2,
+        7,
+        9
+      ]
+    ],
+    "lampEpochs": [
+      [
+        0,
+        1
+      ],
+      [
+        64,
+        2
+      ]
+    ],
+    "window": [
+      35,
+      63
+    ]
+  },
+  "devices": [
+    {
+      "name": "old",
+      "wire": "tcp",
+      "writable": true,
+      "width": 5,
+      "fields": "量程码、单波段值、截顶、采样口、实际版",
+      "idle": [
+        1,
+        28,
+        0,
+        1,
+        1
+      ],
+      "offset": 65524,
+      "maxErrorSeconds": 1
+    },
+    {
+      "name": "new",
+      "wire": "http",
+      "writable": true,
+      "width": 6,
+      "fields": "量程码、波段 A/B/C、光源记录号、采样口",
+      "idle": [
+        2,
+        109,
+        133,
+        71,
+        1,
+        2
+      ],
+      "offset": 65531,
+      "maxErrorSeconds": 2
+    },
+    {
+      "name": "valve",
+      "wire": "tcp",
+      "writable": true,
+      "width": 4,
+      "fields": "目标口、实到口、泵状态、下发号",
+      "idle": [
+        2,
+        1,
+        1,
+        14
+      ],
+      "offset": 2,
+      "maxErrorSeconds": 3
+    },
+    {
+      "name": "reference",
+      "wire": "http",
+      "writable": false,
+      "width": 5,
+      "fields": "采样口、浓度低高、时刻标号、误差号",
+      "idle": [
+        1,
+        25,
+        32,
+        11,
+        1
+      ],
+      "offset": 9,
+      "maxErrorSeconds": 1
+    },
+    {
+      "name": "ledger",
+      "wire": "http",
+      "writable": true,
+      "width": 4,
+      "fields": "交付号、量程、观测用途、签收状态",
+      "idle": [
+        81,
+        1,
+        1,
+        1
+      ],
+      "offset": 16,
+      "maxErrorSeconds": 2
+    }
+  ]
+}

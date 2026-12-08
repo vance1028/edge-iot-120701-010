@@ -1,0 +1,29 @@
+服务已启动: http://127.0.0.1:46831；台架端口 {"old":36205,"new":38201,"valve":45371,"reference":46603,"ledger":35177}
+交班装载：{"eventsTotal":12,"observations":11,"relayCopies":[{"key":"ledger/1/1","via":"backhaul","recv":80}],"rawBlocks":5,"rawBlocksAttached":3,"standaloneBlocks":2,"orders":["trend","peak","select-range","next-shift"]}
+旧班换口重建：下发号 14：t=26 阀报 目标口2/实到口1（过渡中，泵开）；t=39 见证实到口2；过渡段 13s，泵始终开。
+旧班 #82 峰值演化：t49 核心包络 {"lo":63.5,"hi":null}；t57 旁路确认 1 条；#83 覆盖 60s
+
+===== 操作员实办：新管路延迟 + 烟气曲线 =====
+  [t=100] start-session：复位五类台架，建立逻辑班次轴；旧盒初始低档 q=2（低段连续约定），新盒高档三波段，阀在口1/泵开
+  [t=104] open-requests：工艺岗 T-LIVE(#84) 与峰值复查岗 P-LIVE(#85) 同时窗 [120,168] 建立接收请求
+  [t=126] advance：按 2s 节拍推进，旧/新盒与阀各产生带时钟的合成观测并经真实台架协议读回
+轮询A@126：T 合规=false 量子=2；P 核心包络=null
+  [t=128] switch-port #16：阀 config 写入 [目标2, 实到1, 泵1, 下发16]（台架寄存器已写，实到以传感见证为准）；[2,1,1,16]
+  [t=130] dispatch-bypass B-LIVE：派发独立旁路盒，计划覆盖源时间子段 [141,150]；旁路延迟 17-24s、耗时，只覆盖一部分
+  [t=145] ingest-unlocated：来件 incoming:backhaul-note:145:1 找不到确切采样口 → 仅登记可证区间 [100,+∞)，不做气路时间归属
+  [t=134] valve-settled：阀见证实到口2（过渡段 [128,134] 共6s）；该段读数被标记 switch-mix，不进入任一口连续序列
+轮询B@146：P 分级={"cross-two-sided":4,"direct-two-sided":1,"unlocated-interval":1,"lower-only":1}；上界待核=[{"lo":145,"hi":147}]；缺口=upper-bound-pending-obs-axis,bypass-coverage-gap,unlocated-port,low-resolution-lost
+  [t=146] deliver T-LIVE v1 → 台账#84：工艺低段可信片段交付并签收（ledger 写 [84,1,1,1]，回读 seq=1）；冻结版本 v1
+  [t=156] set-range old low→high：t=156 峰值经新管路(10s)到达旧盒：低档位当拍值94+截顶；随即写高档码2，同拍读数 [2,138,0,2,2]（max290/q15，峰值获双侧可证区间，低段变粗）
+  [t=166] bypass-observe B-LIVE：旁路经参照盒 sample 通道回件 [3,98,130,21,2]；按 side 延迟[17,24]+钟差映射源窗 [141,150]，与派发覆盖一致；在更晚报告时刻独立证实
+轮询D@168：T 合规=true 粗档=13s/13s fine量子=2；P 核心包络={"lo":44.8,"hi":null} 待核=1
+  [t=168] deliver P-LIVE v1 → 台账#85：事故复查整峰值原始来源观测交付并签收（ledger [85,2,2,1]，回读 seq=2）；核心包络 {"lo":44.8,"hi":null}
+轮询E@176（下一时间重复同一接收请求）：T 分辨力分段数=26；P 缺口类型=upper-bound-pending-obs-axis,unlocated-port,low-resolution-lost
+  [t=176] deliver N-LIVE → 台账#86：班报接续包交付（purpose=3 接续，ledger [86,1,3,1]）；覆盖核对 met=true 跨度=133s
+T-LIVE v1 冻结于 asOf=146（改档前），含 9 个 q=2 细趋势片段；改档后 v2/当前视图仍完整保留这些 uid（子集核对=true）；v1 快照为深拷贝，后续峰值与改档未覆盖它。
+
+===== 演示完成 =====
+产物：reports/operator-run.json
+产物：reports/handoff-report.md
+产物：reports/transcript.txt
+约定核对 11/11 通过

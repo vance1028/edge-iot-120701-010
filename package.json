@@ -8,6 +8,8 @@
   "type": "module",
   "scripts": {
     "probe": "node bench/probe.mjs",
+    "server": "node bin/kiln-service.mjs --with-bench --port 7880",
+    "demo": "node bench/operator-demo.mjs",
     "test": "node --test"
   }
 }
